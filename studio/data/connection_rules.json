@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Compatibility rules prevent silently connecting mismatched pipe diameters or fittings.",
+  "connectorTypes": {
+    "barb_4mm": { "label": "4mm Micro Barb / Lateral Punch", "nominalMM": 4, "compatibleWith": ["barb_4mm", "micro_tube_4mm", "lateral_16mm"] },
+    "micro_tube_4mm": { "label": "4mm Micro Tube", "nominalMM": 4, "compatibleWith": ["barb_4mm", "micro_tube_4mm", "lateral_16mm"] },
+    "lateral_16mm": { "label": "16mm Lateral Pipe", "nominalMM": 16, "compatibleWith": ["lateral_16mm", "barb_4mm", "micro_tube_4mm", "pvc_pipe_32mm"] },
+    "female_thread_3_4in": { "label": "3/4\" Female Threaded (BSP)", "nominalMM": 25, "compatibleWith": ["riser_pipe", "male_thread_3_4in", "pvc_pipe_32mm"] },
+    "riser_pipe": { "label": "Riser Pipe (3/4\" Male)", "nominalMM": 25, "compatibleWith": ["female_thread_3_4in", "pvc_pipe_32mm", "lateral_16mm"] },
+    "male_thread_1in": { "label": "1\" Male Threaded (BSP)", "nominalMM": 32, "compatibleWith": ["pvc_pipe_32mm", "submain_line", "ball_valve", "frp_filter"] },
+    "pvc_pipe_32mm": { "label": "32mm PVC / Sub-main", "nominalMM": 32, "compatibleWith": ["male_thread_1in", "female_thread_3_4in", "riser_pipe", "lateral_16mm", "layflat_40mm"] },
+    "layflat_40mm": { "label": "40mm Rain / Lapeta Pipe", "nominalMM": 40, "compatibleWith": ["pvc_pipe_32mm", "submain_line", "layflat_40mm"] },
+    "socket_90mm": { "label": "90mm (3\") uPVC Socket", "nominalMM": 90, "compatibleWith": ["socket_90mm", "flange_90mm", "pvc_pipe_90mm", "mainline_90mm"] },
+    "flange_90mm": { "label": "90mm (3\") Flanged Manifold", "nominalMM": 90, "compatibleWith": ["socket_90mm", "flange_90mm", "pvc_pipe_90mm", "mainline_90mm", "male_thread_1in"] }
+  },
+  "fittings": [
+    { "id": "takeoff_grommet", "label": "Grommet + Take-off Connector", "forPairs": ["lateral_16mm", "pvc_pipe_32mm"] },
+    { "id": "barb_joiner", "label": "4mm Straight Barb Joiner", "forPairs": ["barb_4mm", "micro_tube_4mm"] },
+    { "id": "threaded_coupler", "label": "Threaded Reducer / Coupler", "forPairs": ["male_thread_1in", "female_thread_3_4in", "riser_pipe"] },
+    { "id": "flange_union", "label": "PN10 Union / Flange Gasket", "forPairs": ["socket_90mm", "flange_90mm"] },
+    { "id": "layflat_adapter", "label": "Layflat Collar + Clamp", "forPairs": ["layflat_40mm", "pvc_pipe_32mm"] }
+  ],
+  "quickPairs": [
+    { "label": "FRP Filter → 3\" Ball Valve", "a": "di_05_frp_sand_filter", "b": "di_04_ball_valve_3in", "fitting": "flange_union" },
+    { "label": "Ball Valve → Venturi Injector", "a": "di_04_ball_valve_3in", "b": "di_02_venturi_injector", "fitting": "threaded_coupler" },
+    { "label": "Venturi → Rain Pipe (Layflat)", "a": "di_02_venturi_injector", "b": "proc_rain_pipe", "fitting": "layflat_adapter" },
+    { "label": "Button Dripper → Mini Sprinkler", "a": "di_01_button_dripper", "b": "di_06_mini_sprinkler_v2", "fitting": "barb_joiner" },
+    { "label": "Mini Sprinkler → 4-Way Fogger", "a": "di_06_mini_sprinkler_v2", "b": "di_07_fogger_4way", "fitting": "barb_joiner" },
+    { "label": "Sprinkler v2 → Ball Valve (via Reducer)", "a": "di_03_brass_sprinkler_v2", "b": "di_04_ball_valve_3in", "fitting": "threaded_coupler" }
+  ]
+}

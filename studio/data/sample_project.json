@@ -1,0 +1,17 @@
+{
+  "projectVersion": "2.0.0",
+  "projectName": "Drip India Brass Sprinkler Demo",
+  "savedAt": "2026-12-21T11:25:00+05:30",
+  "activeProductId": "di_03_brass_sprinkler_v2",
+  "sceneProducts": [
+    { "productId": "di_03_brass_sprinkler_v2", "pos": [0, 0, 0], "rotDeg": [0, 0, 0], "scale": 1 }
+  ],
+  "activePresetId": "complete_demo",
+  "duration": 14,
+  "water": { "speed": 1.2, "color": "#2cb8ff", "opacity": 0.78, "pressure": 0.72, "density": 1.0, "sprayAngle": 24, "fogDensity": 0.8, "flowDir": 1 },
+  "cutaway": { "mode": "combined", "axis": "z", "position": 0.0, "opacity": 0.38 },
+  "farm": { "enabled": true, "source": "well", "showPipes": true, "showCrops": true },
+  "lighting": { "preset": "studio", "exposure": 1.08, "envIntensity": 1.15, "yaw": 38 },
+  "background": "studio",
+  "cameraKeyframes": []
+}

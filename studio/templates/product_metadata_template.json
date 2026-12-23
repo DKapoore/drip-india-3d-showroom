@@ -1,0 +1,34 @@
+{
+  "productId": "product_001",
+  "productName": "Example Irrigation Product",
+  "category": "drippers | sprinklers | foggers | valves | filters | fertigation | pipes",
+  "modelFile": "example_product.glb",
+  "thumbnail": "04_Previews/example_thumb.png",
+  "scaleUnit": "meter",
+  "diameterMM": 16,
+  "connectorType": "barb_4mm",
+  "compatibleConnections": ["lateral_16mm", "micro_tube_4mm"],
+  "hasInternalGeometry": false,
+  "waterFlow": {
+    "enabled": true,
+    "mode": "marker_detected | illustrative_overlay | procedural",
+    "inlet": "INLET",
+    "outlet": "OUTLET",
+    "internalPath": "INTERNAL_WATER_PATH",
+    "inletLocal": [0.0, -0.3, 0.0],
+    "outletLocal": [0.0, 0.3, 0.0],
+    "outletDir": [0.0, 1.0, 0.0],
+    "internalPathLocal": [[0.0, -0.3, 0.0], [0.0, 0.3, 0.0]],
+    "fxType": "drip_drops | pipe_flow | spray_jet | spray_radial | fog_4way | rain_pipe_jets",
+    "sprayAngleDeg": 24,
+    "sprayRadius": 1.2
+  },
+  "connections": [
+    { "id": "CONNECTION_POINT_01", "role": "inlet", "connectorType": "barb_4mm", "position": [0, -0.3, 0], "direction": [0, -1, 0] },
+    { "id": "CONNECTION_POINT_02", "role": "outlet", "connectorType": "barb_4mm", "position": [0, 0.3, 0], "direction": [0, 1, 0] }
+  ],
+  "assemblyParts": ["COMPONENT_01", "COMPONENT_02", "MOVING_PART_01"],
+  "animations": ["showcase_360", "inside_water_flow", "outside_water_flow", "assembly", "side_section_flow", "complete_demo"],
+  "sectionView": true,
+  "notes": "Mark hasInternalGeometry=true ONLY when real CAD internal walls exist in the GLB."
+}
